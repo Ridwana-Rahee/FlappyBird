@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class FlappyBird implements ActionListener, KeyListener {
-    
+
     public static FlappyBird flappyBird;
     public final int WIDTH = 800, HEIGHT = 600;
     public Renderer renderer;
@@ -119,7 +119,6 @@ public class FlappyBird implements ActionListener, KeyListener {
             for (Rectangle column : columns) {
                 if (column.intersects(bird)) {
                     gameOver = true;
-
                     bird.x = column.x - bird.width;
                 }
             }
@@ -134,7 +133,8 @@ public class FlappyBird implements ActionListener, KeyListener {
 
             if (!gameOver) {
                 for (Rectangle column : columns) {
-                    if (column.y == 0 && bird.x + bird.width / 2 > column.x + column.width / 2 - 10 && bird.x + bird.width / 2 < column.x + column.width / 2 + 10) {
+                    if (column.y == 0 && bird.x + bird.width / 2 > column.x + column.width / 2 - 10
+                            && bird.x + bird.width / 2 < column.x + column.width / 2 + 10) {
                         score++;
                     }
                 }
@@ -154,7 +154,10 @@ public class FlappyBird implements ActionListener, KeyListener {
         g.setColor(Color.green);
         g.fillRect(0, HEIGHT - 120, WIDTH, 20);
 
-        g.setColor(Color.red);
+        // ---------------------------
+        // BIRD COLOR CHANGE HERE
+        // ---------------------------
+        g.setColor(Color.yellow);  // Bird is now YELLOW
         g.fillRect(bird.x, bird.y, bird.width, bird.height);
 
         for (Rectangle column : columns) {
@@ -162,14 +165,14 @@ public class FlappyBird implements ActionListener, KeyListener {
         }
 
         g.setColor(Color.blue);
-        g.setFont(new Font("Arial", 1, 100));
+        g.setFont(new Font("Arial", 1, 50));
 
         if (!started) {
-            g.drawString("Press SPACE to Start", 75, HEIGHT / 2 - 50);
+            g.drawString("Press SPACE to Start", 200, HEIGHT / 2 - 50);
         }
 
         if (gameOver) {
-            g.drawString("Safadi'S Over", 150, HEIGHT / 2 - 50);
+            g.drawString("Safadi'S Over", 230, HEIGHT / 2 - 50);
         }
 
         if (!gameOver && started) {
@@ -194,5 +197,16 @@ public class FlappyBird implements ActionListener, KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {
+    }
+
+    // Renderer class for drawing screen
+    public class Renderer extends JPanel {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            flappyBird.repaint(g);
+        }
     }
 }
